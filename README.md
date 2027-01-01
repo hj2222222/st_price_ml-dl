@@ -35,3 +35,20 @@ jupyter notebook
 - 폴더명과 일부 파일명이 한글입니다. Windows/macOS 간 유니코드 정규화(NFC/NFD) 차이로 경로가 깨질 수 있습니다.
 - `example/` 하위의 중복 노트북 2개(원본과 바이트 단위 동일)는 정리했습니다.
 - 데이터는 수집 시점 스냅샷이며, 현재 시점의 주가로 재학습되지 않았습니다.
+
+## 누수 없는 검증 파이프라인 (S1~S3, 2027-01-01)
+
+기존 노트북은 `KFold` 검증과 분할 전 `MinMaxScaler` 전체 fit 으로 미래 정보가 섞이는 문제가 있었습니다 (`reports/leakage-audit.md`).
+이를 고친 스크립트 버전이 `scripts/`에 있습니다.
+
+```bash
+pip install pandas numpy scikit-learn pytest
+python scripts/make_features.py --data Totaldata.csv --out features.csv
+python scripts/train_stock.py --data Totaldata.csv --target Close
+python -m pytest tests/ -q
+```
+
+- `scripts/validate_timeseries.py`: KFold vs TimeSeriesSplit 비교 (합성 시계열)
+- `scripts/make_features.py`: MA/MACD/볼린저/수익률/지연 피처 (현재 시점 이전 데이터만 사용)
+- `scripts/train_stock.py`: 시간순 분할 + `TimeSeriesSplit` + Pipeline 내 스케일링
+- `--data`가 없으면 합성 데이터로 동작만 확인합니다. 원본 `Totaldata.csv`는 레포에 없어 실제 성능 지표는 재현하지 못했습니다.
