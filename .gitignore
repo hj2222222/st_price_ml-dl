@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Model checkpoints — do not commit new binary checkpoints.
+# Existing *.hdf5 files are still tracked in history; migrate to GitHub Release/LFS separately.
+*.hdf5
+*.ckpt
+*.keras
+
+# Local data dumps
+*.tmp
