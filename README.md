@@ -1,5 +1,9 @@
 # 주가분석
 
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![scikit--learn](https://img.shields.io/badge/scikit--learn-TimeSeriesSplit-orange)
+![Status](https://img.shields.io/badge/pipeline-leakage--free-green)
+
 <p align="center">
   <img src="./images.jpg" width="800px" height="400px">
 </p>
@@ -8,15 +12,26 @@
 
 관련 논문: 금융 특화 감정 분석 기반 딥러닝 시계열 코스피 예측 (KCI 등재, ART003107079)
 
+## 목차
+
+- [구조](#구조)
+- [실행](#실행)
+- [누수 없는 검증 파이프라인 (S1~S3, 2027-01-01)](#누수-없는-검증-파이프라인-s1s3-2027-01-01)
+- [알려진 한계](#알려진-한계)
+
 ## 구조
 
-```
+```text
 주가분석 딥러닝 및 머신러닝/
 ├── Data Preprocessing/        # 데이터 수집·전처리 (listed_companies.csv 등)
 ├── Deep Learning/             # LSTM 등 딥러닝 모델 학습·예측 (models/에 체크포인트)
 ├── machine learning/          # 머신러닝 모델링, train.csv
 ├── 머신러닝 결과물(모델링)/     # 최종 머신러닝 결과 (Totaldata, 종목별 RMSE 이미지)
 └── 딥러닝 결과물/              # 최종 딥러닝 결과 (AcademyProject 체크포인트)
+
+scripts/                        # S1~S3 누수 없는 검증 파이프라인
+tests/                          # 파이프라인 회귀 테스트
+reports/leakage-audit.md        # 기존 노트북 누수 지점 감사
 ```
 
 ## 실행
@@ -48,7 +63,11 @@ python scripts/train_stock.py --data Totaldata.csv --target Close
 python -m pytest tests/ -q
 ```
 
-- `scripts/validate_timeseries.py`: KFold vs TimeSeriesSplit 비교 (합성 시계열)
-- `scripts/make_features.py`: MA/MACD/볼린저/수익률/지연 피처 (현재 시점 이전 데이터만 사용)
-- `scripts/train_stock.py`: 시간순 분할 + `TimeSeriesSplit` + Pipeline 내 스케일링
-- `--data`가 없으면 합성 데이터로 동작만 확인합니다. 원본 `Totaldata.csv`는 레포에 없어 실제 성능 지표는 재현하지 못했습니다.
+| 스크립트 | 하는 일 |
+|---|---|
+| `scripts/validate_timeseries.py` | KFold vs TimeSeriesSplit 비교 (합성 시계열) |
+| `scripts/make_features.py` | MA/MACD/볼린저/수익률/지연 피처 (현재 시점 이전 데이터만 사용) |
+| `scripts/train_stock.py` | 시간순 분할 + `TimeSeriesSplit` + Pipeline 내 스케일링 |
+| `reports/leakage-audit.md` | 기존 노트북 누수 지점 감사 (L1~L5) |
+
+`--data`가 없으면 합성 데이터로 동작만 확인합니다. 원본 `Totaldata.csv`는 레포에 없어 실제 성능 지표는 재현하지 못했습니다.
