@@ -1,5 +1,37 @@
 # 주가분석
-* fdr 라이브러리를 이용해 주가 데이터를 받아와 머신러닝 딥러닝 각각의 방법으로 주가분석 진행
+
 <p align="center">
   <img src="./images.jpg" width="800px" height="400px">
 </p>
+
+`FinanceDataReader`로 주가 데이터를 받아와 **머신러닝**과 **딥러닝** 두 가지 방법으로 주가 분석을 진행한 프로젝트입니다.
+
+관련 논문: 금융 특화 감정 분석 기반 딥러닝 시계열 코스피 예측 (KCI 등재, ART003107079)
+
+## 구조
+
+```
+주가분석 딥러닝 및 머신러닝/
+├── Data Preprocessing/        # 데이터 수집·전처리 (listed_companies.csv 등)
+├── Deep Learning/             # LSTM 등 딥러닝 모델 학습·예측 (models/에 체크포인트)
+├── machine learning/          # 머신러닝 모델링, train.csv
+├── 머신러닝 결과물(모델링)/     # 최종 머신러닝 결과 (Totaldata, 종목별 RMSE 이미지)
+└── 딥러닝 결과물/              # 최종 딥러닝 결과 (AcademyProject 체크포인트)
+```
+
+## 실행
+
+```bash
+pip install -r requirements.txt
+jupyter notebook
+```
+
+- 노트북 순서: 데이터 전처리 → 데이터셋 병합 → 모델 학습 → 예측. 폴더 내 노트북을 순서대로 실행하세요.
+- `ta-lib`는 시스템 라이브러리 설치가 필요할 수 있습니다 (예: `sudo apt install ta-lib`).
+
+## 알려진 한계
+
+- `.hdf5` 체크포인트 4개(총 약 100MB)가 Git 히스토리에 그대로 포함되어 있어 클론이 무겁습니다. LFS나 GitHub Release로 이전하는 것이 다음 과제입니다.
+- 폴더명과 일부 파일명이 한글입니다. Windows/macOS 간 유니코드 정규화(NFC/NFD) 차이로 경로가 깨질 수 있습니다.
+- `example/` 하위의 중복 노트북 2개(원본과 바이트 단위 동일)는 정리했습니다.
+- 데이터는 수집 시점 스냅샷이며, 현재 시점의 주가로 재학습되지 않았습니다.
